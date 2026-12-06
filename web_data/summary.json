@@ -1,0 +1,642 @@
+{
+ "generated": "2026-12-06 22:13",
+ "n_sites": 351134,
+ "layout": [
+  {
+   "name": "num",
+   "dtype": "<u4",
+   "offset": 0,
+   "length": 351134
+  },
+  {
+   "name": "cap_kw",
+   "dtype": "<f4",
+   "offset": 1404536,
+   "length": 351134
+  },
+  {
+   "name": "area_ha",
+   "dtype": "<f4",
+   "offset": 2809072,
+   "length": 351134
+  },
+  {
+   "name": "dg",
+   "dtype": "<f4",
+   "offset": 4213608,
+   "length": 351134
+  },
+  {
+   "name": "dc",
+   "dtype": "<f4",
+   "offset": 5618144,
+   "length": 351134
+  },
+  {
+   "name": "dr",
+   "dtype": "<f4",
+   "offset": 7022680,
+   "length": 351134
+  },
+  {
+   "name": "lon",
+   "dtype": "<f4",
+   "offset": 8427216,
+   "length": 351134
+  },
+  {
+   "name": "lat",
+   "dtype": "<f4",
+   "offset": 9831752,
+   "length": 351134
+  },
+  {
+   "name": "res",
+   "dtype": "|u1",
+   "offset": 11236288,
+   "length": 351134
+  }
+ ],
+ "res": {
+  "hydro": {
+   "index": 0,
+   "code": "HYD",
+   "n": 4792,
+   "offset": 0,
+   "density_kw_ha": 50.0,
+   "bounds": [
+    109.61578410800794,
+    1.083992479051574,
+    115.4842926479445,
+    4.976694154550898
+   ],
+   "total_kw": 18656217.0,
+   "has_road": false
+  },
+  "biomass": {
+   "index": 1,
+   "code": "BIO",
+   "n": 21950,
+   "offset": 4792,
+   "density_kw_ha": 80.0,
+   "bounds": [
+    109.58062903710096,
+    0.8963367975950917,
+    115.62543010098112,
+    4.97350346029954
+   ],
+   "total_kw": 28279807.200000003,
+   "has_road": true
+  },
+  "solar": {
+   "index": 2,
+   "code": "SOL",
+   "n": 324392,
+   "offset": 26742,
+   "density_kw_ha": 500.0,
+   "bounds": [
+    109.53769765973422,
+    0.8731224666395532,
+    115.62507158464054,
+    4.979430707035694
+   ],
+   "total_kw": 877567905.0,
+   "has_road": true
+  }
+ },
+ "tiles": {
+  "site_zoom": [
+   5,
+   12
+  ],
+  "line_zoom": [
+   7,
+   12
+  ],
+  "budget_sites": {
+   "5": 1200,
+   "6": 1500,
+   "7": 2000,
+   "8": 2500,
+   "9": 3500,
+   "10": 5000,
+   "11": 8000,
+   "12": 0
+  },
+  "budget_lines": {
+   "7": 500,
+   "8": 900,
+   "9": 1800,
+   "10": 3500,
+   "11": 7000,
+   "12": 16000
+  }
+ },
+ "quality": {
+  "hydro": {
+   "res": "hydro",
+   "n_raw": 4792,
+   "excluded": [],
+   "density_kw_ha_observed": 50.0002097353365,
+   "density_kw_ha_used": 50.0,
+   "area_ha_max_abs_err_vs_source": 118.5,
+   "cap_mw_source_total": 18641.600000000002,
+   "cap_mw_exact_total": 18656.217,
+   "spider_grid": {
+    "lines": 4908,
+    "matched": 4908,
+    "matched_at_vertex": 4822,
+    "matched_on_edge": 86,
+    "sites_with_line": 4533,
+    "median_abs_diff_vs_source_km": null,
+    "p95_abs_diff_vs_source_km": null
+   },
+   "dist_dg_filled_from_spider": 4533,
+   "spider_comm": {
+    "lines": 4800,
+    "matched": 4800,
+    "matched_at_vertex": 4706,
+    "matched_on_edge": 94,
+    "sites_with_line": 4508,
+    "median_abs_diff_vs_source_km": null,
+    "p95_abs_diff_vs_source_km": null
+   },
+   "dist_dc_filled_from_spider": 4508,
+   "bounds": [
+    109.61578410800794,
+    1.083992479051574,
+    115.4842926479445,
+    4.976694154550898
+   ],
+   "seconds": 66
+  },
+  "biomass": {
+   "res": "biomass",
+   "n_raw": 21951,
+   "excluded": [
+    "SAR-BIO-2195 (11,464,743 ha, 917,179 MW in source)"
+   ],
+   "density_kw_ha_observed": 80.00006371846436,
+   "density_kw_ha_used": 80.0,
+   "area_ha_max_abs_err_vs_source": 117.81999999997788,
+   "cap_mw_source_total": 28306.96,
+   "cap_mw_exact_total": 28279.807200000003,
+   "spider_grid": {
+    "lines": 22555,
+    "matched": 22555,
+    "matched_at_vertex": 21990,
+    "matched_on_edge": 565,
+    "sites_with_line": 21044,
+    "median_abs_diff_vs_source_km": 0.0002518668548637387,
+    "p95_abs_diff_vs_source_km": 0.00047781843237135744
+   },
+   "dist_dg_filled_from_spider": 0,
+   "spider_comm": {
+    "lines": 23235,
+    "matched": 23235,
+    "matched_at_vertex": 21531,
+    "matched_on_edge": 1704,
+    "sites_with_line": 20862,
+    "median_abs_diff_vs_source_km": 0.0002502070279308821,
+    "p95_abs_diff_vs_source_km": 0.0004794155066605299
+   },
+   "dist_dc_filled_from_spider": 0,
+   "bounds": [
+    109.58062903710096,
+    0.8963367975950917,
+    115.62543010098112,
+    4.97350346029954
+   ],
+   "seconds": 108
+  },
+  "solar": {
+   "res": "solar",
+   "n_raw": 324392,
+   "excluded": [],
+   "density_kw_ha_observed": 500.00136069736783,
+   "density_kw_ha_used": 500.0,
+   "area_ha_max_abs_err_vs_source": 164.42999999999302,
+   "cap_mw_source_total": 878374.7000000001,
+   "cap_mw_exact_total": 877567.905,
+   "spider_grid": {
+    "lines": 328234,
+    "matched": 328234,
+    "matched_at_vertex": 324851,
+    "matched_on_edge": 3383,
+    "sites_with_line": 300120,
+    "median_abs_diff_vs_source_km": 0.00025395393327487525,
+    "p95_abs_diff_vs_source_km": 0.00048651075390953035
+   },
+   "dist_dg_filled_from_spider": 0,
+   "spider_comm": {
+    "lines": 324486,
+    "matched": 324486,
+    "matched_at_vertex": 320361,
+    "matched_on_edge": 4125,
+    "sites_with_line": 297510,
+    "median_abs_diff_vs_source_km": 0.0002553842727648359,
+    "p95_abs_diff_vs_source_km": 0.0004874088147415634
+   },
+   "dist_dc_filled_from_spider": 0,
+   "bounds": [
+    109.53769765973422,
+    0.8731224666395532,
+    115.62507158464054,
+    4.979430707035694
+   ],
+   "seconds": 2035
+  }
+ },
+ "tile_stats": {
+  "hydro": {
+   "sites": {
+    "5": {
+     "tiles": 2,
+     "features": 2400,
+     "kb": 100,
+     "max_tile_kb": 52.3
+    },
+    "6": {
+     "tiles": 2,
+     "features": 3000,
+     "kb": 129,
+     "max_tile_kb": 67.7
+    },
+    "7": {
+     "tiles": 6,
+     "features": 3818,
+     "kb": 172,
+     "max_tile_kb": 92.6
+    },
+    "8": {
+     "tiles": 14,
+     "features": 5074,
+     "kb": 243,
+     "max_tile_kb": 101.3
+    },
+    "9": {
+     "tiles": 35,
+     "features": 5121,
+     "kb": 289,
+     "max_tile_kb": 81.9
+    },
+    "10": {
+     "tiles": 92,
+     "features": 5141,
+     "kb": 385,
+     "max_tile_kb": 49.3
+    },
+    "11": {
+     "tiles": 246,
+     "features": 5337,
+     "kb": 673,
+     "max_tile_kb": 26.3
+    },
+    "12": {
+     "tiles": 599,
+     "features": 5793,
+     "kb": 1265,
+     "max_tile_kb": 21.7
+    }
+   },
+   "spiders": {
+    "grid": {
+     "7": {
+      "tiles": 6,
+      "features": 1713,
+      "kb": 58,
+      "max_tile_kb": 16.9
+     },
+     "8": {
+      "tiles": 13,
+      "features": 4114,
+      "kb": 136,
+      "max_tile_kb": 29.7
+     },
+     "9": {
+      "tiles": 33,
+      "features": 6058,
+      "kb": 200,
+      "max_tile_kb": 56.0
+     },
+     "10": {
+      "tiles": 92,
+      "features": 7219,
+      "kb": 240,
+      "max_tile_kb": 32.3
+     },
+     "11": {
+      "tiles": 266,
+      "features": 10749,
+      "kb": 357,
+      "max_tile_kb": 20.2
+     },
+     "12": {
+      "tiles": 699,
+      "features": 16489,
+      "kb": 553,
+      "max_tile_kb": 16.9
+     }
+    },
+    "comm": {
+     "7": {
+      "tiles": 6,
+      "features": 1791,
+      "kb": 60,
+      "max_tile_kb": 16.8
+     },
+     "8": {
+      "tiles": 13,
+      "features": 4321,
+      "kb": 142,
+      "max_tile_kb": 29.8
+     },
+     "9": {
+      "tiles": 34,
+      "features": 5824,
+      "kb": 192,
+      "max_tile_kb": 50.1
+     },
+     "10": {
+      "tiles": 93,
+      "features": 6590,
+      "kb": 218,
+      "max_tile_kb": 30.0
+     },
+     "11": {
+      "tiles": 253,
+      "features": 8512,
+      "kb": 284,
+      "max_tile_kb": 14.9
+     },
+     "12": {
+      "tiles": 602,
+      "features": 12072,
+      "kb": 406,
+      "max_tile_kb": 10.6
+     }
+    }
+   }
+  },
+  "biomass": {
+   "sites": {
+    "5": {
+     "tiles": 2,
+     "features": 2400,
+     "kb": 117,
+     "max_tile_kb": 62.2
+    },
+    "6": {
+     "tiles": 2,
+     "features": 3000,
+     "kb": 150,
+     "max_tile_kb": 81.7
+    },
+    "7": {
+     "tiles": 6,
+     "features": 7329,
+     "kb": 358,
+     "max_tile_kb": 112.3
+    },
+    "8": {
+     "tiles": 15,
+     "features": 16650,
+     "kb": 786,
+     "max_tile_kb": 144.2
+    },
+    "9": {
+     "tiles": 37,
+     "features": 23247,
+     "kb": 1129,
+     "max_tile_kb": 202.4
+    },
+    "10": {
+     "tiles": 107,
+     "features": 23327,
+     "kb": 1251,
+     "max_tile_kb": 100.2
+    },
+    "11": {
+     "tiles": 319,
+     "features": 23533,
+     "kb": 1450,
+     "max_tile_kb": 49.9
+    },
+    "12": {
+     "tiles": 846,
+     "features": 24000,
+     "kb": 1988,
+     "max_tile_kb": 34.9
+    }
+   },
+   "spiders": {
+    "grid": {
+     "7": {
+      "tiles": 6,
+      "features": 2591,
+      "kb": 86,
+      "max_tile_kb": 17.5
+     },
+     "8": {
+      "tiles": 15,
+      "features": 9506,
+      "kb": 313,
+      "max_tile_kb": 30.7
+     },
+     "9": {
+      "tiles": 37,
+      "features": 23909,
+      "kb": 785,
+      "max_tile_kb": 60.3
+     },
+     "10": {
+      "tiles": 108,
+      "features": 32144,
+      "kb": 1059,
+      "max_tile_kb": 79.5
+     },
+     "11": {
+      "tiles": 350,
+      "features": 42410,
+      "kb": 1392,
+      "max_tile_kb": 51.7
+     },
+     "12": {
+      "tiles": 1089,
+      "features": 60357,
+      "kb": 1982,
+      "max_tile_kb": 32.6
+     }
+    },
+    "comm": {
+     "7": {
+      "tiles": 6,
+      "features": 2590,
+      "kb": 86,
+      "max_tile_kb": 17.2
+     },
+     "8": {
+      "tiles": 15,
+      "features": 9420,
+      "kb": 308,
+      "max_tile_kb": 30.7
+     },
+     "9": {
+      "tiles": 37,
+      "features": 22744,
+      "kb": 743,
+      "max_tile_kb": 60.2
+     },
+     "10": {
+      "tiles": 107,
+      "features": 28263,
+      "kb": 929,
+      "max_tile_kb": 62.1
+     },
+     "11": {
+      "tiles": 335,
+      "features": 34100,
+      "kb": 1121,
+      "max_tile_kb": 32.8
+     },
+     "12": {
+      "tiles": 985,
+      "features": 45755,
+      "kb": 1508,
+      "max_tile_kb": 22.7
+     }
+    }
+   }
+  },
+  "solar": {
+   "sites": {
+    "5": {
+     "tiles": 2,
+     "features": 2400,
+     "kb": 318,
+     "max_tile_kb": 194.0
+    },
+    "6": {
+     "tiles": 2,
+     "features": 3000,
+     "kb": 574,
+     "max_tile_kb": 356.0
+    },
+    "7": {
+     "tiles": 6,
+     "features": 11999,
+     "kb": 1387,
+     "max_tile_kb": 581.6
+    },
+    "8": {
+     "tiles": 14,
+     "features": 31069,
+     "kb": 2971,
+     "max_tile_kb": 665.1
+    },
+    "9": {
+     "tiles": 36,
+     "features": 85013,
+     "kb": 6365,
+     "max_tile_kb": 524.8
+    },
+    "10": {
+     "tiles": 107,
+     "features": 229870,
+     "kb": 14496,
+     "max_tile_kb": 485.3
+    },
+    "11": {
+     "tiles": 331,
+     "features": 347437,
+     "kb": 23285,
+     "max_tile_kb": 361.1
+    },
+    "12": {
+     "tiles": 1033,
+     "features": 353038,
+     "kb": 33644,
+     "max_tile_kb": 149.6
+    }
+   },
+   "spiders": {
+    "grid": {
+     "7": {
+      "tiles": 6,
+      "features": 2987,
+      "kb": 108,
+      "max_tile_kb": 18.6
+     },
+     "8": {
+      "tiles": 14,
+      "features": 12137,
+      "kb": 426,
+      "max_tile_kb": 32.7
+     },
+     "9": {
+      "tiles": 36,
+      "features": 49931,
+      "kb": 1704,
+      "max_tile_kb": 62.4
+     },
+     "10": {
+      "tiles": 110,
+      "features": 215991,
+      "kb": 7245,
+      "max_tile_kb": 119.4
+     },
+     "11": {
+      "tiles": 352,
+      "features": 627500,
+      "kb": 20848,
+      "max_tile_kb": 236.5
+     },
+     "12": {
+      "tiles": 1185,
+      "features": 957402,
+      "kb": 32114,
+      "max_tile_kb": 385.2
+     }
+    },
+    "comm": {
+     "7": {
+      "tiles": 6,
+      "features": 2970,
+      "kb": 106,
+      "max_tile_kb": 18.3
+     },
+     "8": {
+      "tiles": 14,
+      "features": 12110,
+      "kb": 418,
+      "max_tile_kb": 32.8
+     },
+     "9": {
+      "tiles": 36,
+      "features": 50088,
+      "kb": 1688,
+      "max_tile_kb": 63.1
+     },
+     "10": {
+      "tiles": 109,
+      "features": 210303,
+      "kb": 6966,
+      "max_tile_kb": 118.9
+     },
+     "11": {
+      "tiles": 349,
+      "features": 523789,
+      "kb": 17319,
+      "max_tile_kb": 231.8
+     },
+     "12": {
+      "tiles": 1141,
+      "features": 725704,
+      "kb": 24347,
+      "max_tile_kb": 278.4
+     }
+    }
+   }
+  }
+ }
+}

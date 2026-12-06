@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarawak Renewable Energy Potential &amp; Connectivity Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Sarawak Renewable Energy Potential &amp; Connectivity Dashboard</h1>
+  <div class="meta"> <span>Sarawak</span></div>
+</header>
+
+<div class="app">
+  <aside class="left" id="left">
+
+    <section class="card">
+      <h2>Layers</h2>
+      <div id="layers"></div>
+      <p class="hint" id="zoomhint">Layers stream as map tiles, so switching them on or off is instant. Spider lines appear from zoom 7.</p>
+    </section>
+
+    <section class="card">
+      <h2>Filters <small>sites &amp; spider lines</small></h2>
+      <div class="filters">
+        <label>Min capacity (kW)<input id="fCap" type="number" min="0" step="any" placeholder="any"></label>
+        <label>Max dist. to grid (km)<input id="fGrid" type="number" min="0" step="any" placeholder="any"></label>
+        <label>Max dist. to community (km)<input id="fComm" type="number" min="0" step="any" placeholder="any"></label>
+        <label>Max dist. to road (km)<input id="fRoad" type="number" min="0" step="any" placeholder="any"></label>
+      </div>
+      <label class="chk"><input id="fView" type="checkbox"> Only count sites inside the current map view</label>
+      <button id="fReset" type="button">Clear filters</button>
+      <p class="hint">A distance filter hides sites with no value for it (hydro has no road distance).</p>
+    </section>
+
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Compare resource types</h2>
+      <div class="tablewrap"><table class="cmp" id="cmp"></table></div>
+      <p class="hint">Avg = average site size. Grid / Comm / Road = average straight-line distance in km.</p>
+    </section>
+
+    <section class="card">
+      <h2>Capacity by resource type</h2>
+      <div class="chart"><canvas id="cCap"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Average distance to infrastructure <small>km</small></h2>
+      <div class="chart"><canvas id="cDist"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Site size mix <small>% of each type's sites</small></h2>
+      <div class="chart"><canvas id="cSize"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Capacity by distance to grid <small>% of each type's kW</small></h2>
+      <div class="chart"><canvas id="cBand"></canvas></div>
+    </section>
+
+    <section class="card">
+      <h2>Ten largest sites <small>current filters</small></h2>
+      <ol class="toplist" id="top"></ol>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Energy estimate assumptions</summary>
+        <p class="hint">Annual energy = capacity &times; capacity factor &times; 8,760 h. Capacity factors are <b>not</b> in the data &ndash; these are editable, illustrative values.</p>
+        <div class="cf">
+          <label>Hydro %<input id="cfHydro" type="number" min="1" max="100" value="45"></label>
+          <label>Biomass %<input id="cfBiomass" type="number" min="1" max="100" value="70"></label>
+          <label>Solar %<input id="cfSolar" type="number" min="1" max="100" value="17"></label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>How OSM and satellite data fit together</summary>
+        <div class="about" id="about"></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Data notes &amp; fixes</summary>
+        <div class="about" id="notes">Loading&hellip;</div>
+      </details>
+    </section>
+  </aside>
+
+  <main class="mapwrap">
+    <div id="map"></div>
+    <div class="maptools">
+      <select id="basemap" aria-label="Basemap"></select>
+      <input id="search" type="search" placeholder="Find site, e.g. SAR-SOL-1898" aria-label="Search site ID">
+      <button id="home" type="button" title="Zoom to Sarawak" aria-label="Zoom to Sarawak">&#8962;</button>
+    </div>
+    <div id="legend" class="legend"></div>
+    <div id="loading" class="loading">Loading site table&hellip;</div>
+  </main>
+</div>
+
+<footer id="status" class="status" role="status" aria-live="polite">Starting&hellip;</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
